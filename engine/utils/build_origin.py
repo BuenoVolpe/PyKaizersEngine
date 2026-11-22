@@ -1,10 +1,8 @@
 #============================================================#
 import inspect
-import __main__
 from pathlib import Path
 #============================================================#
-main_file = Path(inspect.getsourcefile(__main__)).resolve()
-project_root = main_file.parent
+project_root = Path(__file__).resolve().parents[2]
 #============================================================#
 def _get_namespace(file):
     #------------------------------------------------------------#

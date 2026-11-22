@@ -10,6 +10,8 @@ class Engine(ConfigsBase):
     def set_essential_values(self):
         """set default values for essential game if they are not provided in the JSON"""
         self.resource_type_marks = getattr(self,"resource_type_marks", dict_to_class({}))
+        if not hasattr(self.resource_type_marks, "audio"):
+            self.resource_type_marks.audio = "audio"
         self.resource_strings_seps = getattr(self,"resource_strings_seps", dict_to_class({}))
         self.version = getattr(self,"version", "0.0.0.0")
         self.name = getattr(self,"name", "PyKaizersEngines")

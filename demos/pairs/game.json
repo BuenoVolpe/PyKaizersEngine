@@ -1,0 +1,57 @@
+{
+    "title": "PyKaizers - Pairs",
+    "scene": "demos.pairs.game:Pairs",
+
+    "engine": {
+        "resolution": [320, 180],
+        "window_size": [960, 540],
+        "background": [36, 28, 48],
+        "use_intro": false,
+        "fps": 60
+    },
+
+    "rules": {
+        "columns": 4,
+        "rows": 4,
+        "card_size": 34,
+        "card_gap": 4,
+        "grid_origin": [158, 20],
+        "flip_time": 0.18,
+        "mismatch_delay": 0.8,
+        "match_score": 100,
+        "mismatch_penalty": 10,
+        "seed": null,
+        "cards": [
+            {"icon": "apple"},
+            {"icon": "bread"},
+            {"icon": "star", "color": "yellow"},
+            {"icon": "heart", "color": "red"},
+            {"icon": "log_white", "color": "skin"},
+            {"icon": "stick_white", "color": "green"},
+            {"icon": "stones_white", "color": "blue"},
+            {"icon": "pickaxe", "color": "indigo"}
+        ]
+    },
+
+    "texts": {
+        "title": "PAIRS",
+        "help": "Click two cards to find a match",
+        "win": "All pairs found!",
+        "restart": "R: new game"
+    },
+
+    "smoke_test": {
+        "frames": 600,
+        "script": [
+            [10, "click", [175, 37]],
+            [40, "click", [213, 37]],
+            [100, "click", [175, 37]],
+            [130, "click", [175, 75]],
+            [200, "click", [251, 113]],
+            [240, "click", [289, 113]],
+            [300, "click", [213, 75]],
+            [340, "click", [251, 75]],
+            [380, "shot", "mid"]
+        ]
+    }
+}

@@ -12,6 +12,17 @@
 
     "engine_main_classes": ["Display", "PyEvents", "Renderer", "Updater"],
 
+    "use_intro":true,
+    "intro":{
+        "subclass":true,
+
+        "gif_path":"assets/engine/intro/thevolper_rainbow.gif",
+        "audio_path":"assets/engine/intro/thevolper.WAV",
+        "fps": 60,
+        "fade_duration": 500,
+        "background": [0,0,0]
+    },
+
     "constant_scale": 1,
     "resize_main_surface":true
     

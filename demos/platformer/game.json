@@ -1,0 +1,99 @@
+{
+    "title": "PyKaizers - Platformer",
+    "scene": "demos.platformer.game:Platformer",
+    "engine": {
+        "resolution": [
+            320,
+            180
+        ],
+        "window_size": [
+            960,
+            540
+        ],
+        "background": [
+            92,
+            148,
+            190
+        ],
+        "use_intro": false,
+        "fps": 60
+    },
+    "rules": {
+        "tile": 16,
+        "gravity": 900,
+        "jump_speed": 255,
+        "run_speed": 88,
+        "acceleration": 620,
+        "friction": 780,
+        "max_fall": 320,
+        "coyote_time": 0.09,
+        "jump_buffer": 0.1,
+        "stomp_bounce": 190,
+        "lives": 3,
+        "max_lives": 5,
+        "coin_score": 10,
+        "enemy_score": 50,
+        "enemy_speed": 22,
+        "invulnerable_time": 1.4,
+        "player_box": [
+            10,
+            14
+        ]
+    },
+    "texts": {
+        "win": "You reached the king!",
+        "lose": "Game over",
+        "restart": "Press R to play again",
+        "controls": "A/D move   SPACE jump   F2 console"
+    },
+    "smoke_test": {
+        "frames": 420,
+        "script": [
+            [
+                5,
+                "keydown",
+                "D"
+            ],
+            [
+                40,
+                "keydown",
+                "SPACE"
+            ],
+            [
+                48,
+                "keyup",
+                "SPACE"
+            ],
+            [
+                100,
+                "keydown",
+                "SPACE"
+            ],
+            [
+                110,
+                "keyup",
+                "SPACE"
+            ],
+            [
+                200,
+                "keydown",
+                "SPACE"
+            ],
+            [
+                212,
+                "keyup",
+                "SPACE"
+            ],
+            [
+                300,
+                "keydown",
+                "SPACE"
+            ],
+            [
+                310,
+                "keyup",
+                "SPACE"
+            ]
+        ]
+    }
+}

@@ -1,3 +1,4 @@
+import ast
 class ResourceStringValueParser:
     #------------------------------------------------------------#
     @staticmethod
@@ -12,10 +13,16 @@ class ResourceStringValueParser:
         if len(value) >= 2:
             #------------------------------------------------------------#
             if value[0] == "'" and value[-1] == "'":
-                return value[1:-1]
+                try:
+                    return ast.literal_eval(value)
+                except (ValueError, SyntaxError):
+                    return value[1:-1]
             #------------------------------------------------------------#
             if value[0] == '"' and value[-1] == '"':
-                return value[1:-1]
+                try:
+                    return ast.literal_eval(value)
+                except (ValueError, SyntaxError):
+                    return value[1:-1]
         #============================================================#
         # bool
         lowered = value.lower()

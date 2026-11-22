@@ -1,0 +1,58 @@
+{
+    "title": "PyKaizers - Breakout",
+    "scene": "demos.breakout.game:Breakout",
+
+    "engine": {
+        "resolution": [320, 180],
+        "window_size": [960, 540],
+        "background": [14, 18, 36],
+        "use_intro": false,
+        "fps": 60
+    },
+
+    "rules": {
+        "brick_size": [24, 8],
+        "brick_gap": 2,
+        "bricks_top": 22,
+        "paddle_size": [40, 6],
+        "paddle_wide": 62,
+        "paddle_speed": 190,
+        "paddle_y": 164,
+        "ball_size": 8,
+        "ball_speed": 120,
+        "ball_speed_max": 230,
+        "ball_speed_gain": 3,
+        "lives": 3,
+        "powerup_chance": 0.18,
+        "powerup_speed": 55,
+        "wide_time": 12
+    },
+
+    "texts": {
+        "launch": "SPACE to launch   A/D or mouse to move",
+        "win": "All levels cleared!",
+        "lose": "Game over",
+        "restart": "Press R to restart"
+    },
+
+    "smoke_test": {
+        "frames": 900,
+        "script": [
+            [10, "keydown", "SPACE"],
+            [12, "keyup", "SPACE"],
+            [20, "move", [160, 100]],
+            [60, "move", [220, 100]],
+            [110, "move", [100, 100]],
+            [170, "move", [200, 100]],
+            [230, "move", [120, 100]],
+            [300, "move", [250, 100]],
+            [380, "move", [70, 100]],
+            [450, "move", [180, 100]],
+            [520, "move", [260, 100]],
+            [600, "move", [140, 100]],
+            [700, "move", [220, 100]],
+            [800, "move", [100, 100]],
+            [300, "shot", "mid"]
+        ]
+    }
+}

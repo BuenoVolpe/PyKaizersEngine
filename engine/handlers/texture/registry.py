@@ -21,7 +21,7 @@ class TextureRegistry:
             return self.atlas.get(reference.string)
         #-------------------------------------#
         path = self._get_path(reference)
-        if path is None: return
+        if path is None: return None
         #=====================================#
         json_path = path.with_suffix(".json")
         if not json_path.exists():
@@ -50,13 +50,13 @@ class TextureRegistry:
         if reference.namespace == configs.engine.acronym:
             #-------------------------------------#
             return Path(
-                configs.paths.engine.texture + path
+                Path(configs.paths.engine.texture) / path
             )
         #-------------------------------------#
         if reference.namespace == configs.game.acronym:
             #-------------------------------------#
             return Path(
-                configs.paths.game.texture + path
+                Path(configs.paths.game.texture) / path
             )
         #-------------------------------------#
         printlog.error(f"Unknown texture namespace: {reference.namespace}")

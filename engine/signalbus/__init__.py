@@ -1,63 +1,53 @@
-from typing import Any
-#============================================================#
-from engine.configs import configs
-#------------------------------------------------------------#
-from engine.utils.log import printlog
-from engine.utils.dict_to_class import dict_to_class
-from engine.utils.build_origin import _build_origin
-from engine.resource_string.resource_reference import ResourceReference
-# from game.globalclasses import globalclasses
-#============================================================#
+from collections import deque
 from engine.signalbus.listener import SignalListener
 from engine.signalbus.emitter import SignalEmitter
 from engine.signalbus.subscription import Subscription
 #============================================================#
-from collections import deque
-#============================================================#
 class SignalBus:
-    def __init__(self):
+    #============================================================#
+    def __init__(self, resource_manager=None):
         #------------------------------------------------------------#
-        self.listeners:dict[str, list[SignalListener]] = {}  # signal: [SignalListener, ...]
-        self.listeners_atlas:dict[str, SignalListener] = {}  # signallistener: SignalListener, ...]
+        self.resource_manager = resource_manager
+        self.listeners = {}
+        self.listeners_atlas = {}
         self.queue = deque()
         #------------------------------------------------------------#
-        self._subscription:Subscription = Subscription(self)
-        self._emitter:SignalEmitter = SignalEmitter(self)
+        self._subscription = Subscription(self)
+        self._emitter = SignalEmitter(self)
     #============================================================#
+    def set_resource_manager(self, manager):
+        self.resource_manager = manager
+    #----------------------------------------------------------------#
     def clear(self):
-        self.listeners = {}  # signal: [SignalListener, ...]
-        self.listeners_atlas = {}  # signallistener: SignalListener, ...
-        self.queue = deque()
-        #------------------------------------------------------------#
+        self.listeners.clear()
+        self.listeners_atlas.clear()
+        self.queue.clear()
     #============================================================#
-    def subscribe(self, signal:str,
-                  function, origin=None, order:int=9999,
-                  once:bool=False, enabled:bool=True):
-        #------------------------------------------------------------#
+    def subscribe(self, signal, function, origin=None, order=9999, once=False, enabled=True):
         return self._subscription.subscribe(signal, function, origin, order, once, enabled)
-    #------------------------------------------------------------#
-    def unsubscribe(self, string: SignalListener | str):
-        return self._subscription.unsubscribe(string)
-    #------------------------------------------------------------#
-    def unsubscribe_signal(self, string: str):
-        return self._subscription.unsubscribe_signal(string)
-    #------------------------------------------------------------#
-    def unsubscribe_string(self, string: str):
+    #----------------------------------------------------------------#
+    def unsubscribe(self, item):
+        return self._subscription.unsubscribe(item)
+    #----------------------------------------------------------------#
+    def unsubscribe_signal(self, signal):
+        return self._subscription.unsubscribe_signal(signal)
+    #----------------------------------------------------------------#
+    def unsubscribe_string(self, string):
         return self._subscription.unsubscribe_string(string)
-    #------------------------------------------------------------#
-    def unsubscribe_listener(self, resource: SignalListener):
-        return self._subscription.unsubscribe_listener(resource)
+    #----------------------------------------------------------------#
+    def unsubscribe_listener(self, listener):
+        return self._subscription.unsubscribe_listener(listener)
     #============================================================#
-    def emit(self, signal:str, ctxt:object | dict):
+    def emit(self, signal, ctxt=None):
         return self._emitter.emit(signal, ctxt)
-    def imadiate_emit(self, signal:str, ctxt:object | dict) -> list[Any]:
-        return self._emitter.imadiate_emit(signal, ctxt)
-    def process(self):
-        return self._emitter.process()
-
+    #----------------------------------------------------------------#
+    def immediate_emit(self, signal, ctxt=None):
+        return self._emitter.immediate_emit(signal, ctxt)
+    #----------------------------------------------------------------#
+    def imadiate_emit(self, signal, ctxt=None):
+        return self.immediate_emit(signal, ctxt)
+    #----------------------------------------------------------------#
+    def process(self, max_events=None):
+        return self._emitter.process(max_events)
 #============================================================#
-signalbus:SignalBus = SignalBus()
-
-#============================================================#
-# decorator
-
+signalbus = SignalBus()

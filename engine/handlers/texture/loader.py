@@ -13,29 +13,26 @@ class TextureLoader:
             #=====================================#
             metadata = {}
             if texture_data.json_path:
-                metadata = json_reader(
-                    texture_data.json_path,
-                    {}
-                )
+                metadata = json_reader(texture_data.json_path, {})
+            texture_data.meta = metadata
             #=====================================#
             if texture_data.image is None:
                 #-------------------------------------#
-                if metadata.get("convert_alpha", False):
-                    image = pg.image.load(
-                        texture_data.path
-                    ).convert_alpha()
+                # sem convert_alpha o png perde a transparencia
+                convert_alpha = texture_data.parameters.get(
+                    "convert_alpha",
+                    metadata.get("convert_alpha", True)
+                )
                 #-------------------------------------#
-                else:
-                    image = pg.image.load(
-                        texture_data.path
-                    ).convert()
+                image = pg.image.load(texture_data.path)
+                image = image.convert_alpha() if convert_alpha else image.convert()
                 #-------------------------------------#
                 texture_data.image = image
                 texture_data.initial_image = image.copy()
             #=====================================#
             return texture_data
         #=====================================#
-        except (FileNotFoundError, pg.error) as error:
+        except (OSError, pg.error) as error:
             #-------------------------------------#
             printlog.error(
                 f"Failed to load texture: {texture_data.resource}"
@@ -44,6 +41,3 @@ class TextureLoader:
             printlog.error(error)
             #-------------------------------------#
             return None
-
-
-        

@@ -1,113 +1,68 @@
-
-
-from typing import Any
-#============================================================#
-from engine.configs import configs
+from collections.abc import Mapping
 from engine.utils.dict_to_class import dict_to_class, GenericClass
-from engine.resource_string.resource_reference import ResourceReference
 from engine.utils.log import printlog
-from game.globalclasses import globalclasses
-#============================================================#
-seps = configs.engine.resource_strings_seps
 #============================================================#
 class SignalEmitter:
     #============================================================#
     def __init__(self, bus):
         self.bus = bus
     #============================================================#
-    def emit(self, signal: str, ctxt:object | dict):
+    def _parse(self, signal):
         #------------------------------------------------------------#
-        self.bus.queue.append((signal, ctxt))
+        manager = self.bus.resource_manager
+        if manager is None:
+            from game.globalclasses import globalclasses
+            manager = globalclasses.resource_string_manager
+        if manager is None:
+            raise RuntimeError("SignalBus requires a ResourceStringManager")
+        return manager.parse(signal)
     #============================================================#
-    def _build_ctxt(self, signal: str, ctxt:object | dict, create_newctxt:bool=True) -> list[str, object]:
+    def emit(self, signal, ctxt=None):
+        self.bus.queue.append((signal, {} if ctxt is None else ctxt))
+    #----------------------------------------------------------------#
+    def immediate_emit(self, signal, ctxt=None):
+        return self._dispatch(signal, ctxt)
+    #----------------------------------------------------------------#
+    def imadiate_emit(self, signal, ctxt=None):
+        return self.immediate_emit(signal, ctxt)
+    #============================================================#
+    def _dispatch(self, signal, ctxt):
         #------------------------------------------------------------#
-        resource:ResourceReference = globalclasses.resource_string_manager.parse(signal)
-        #------------------------------------------------------------#
-        newctxt = {}
+        resource = self._parse(signal)
         #------------------------------------------------------------#
         if isinstance(ctxt, GenericClass):
             ctxt = ctxt._data
+        elif not isinstance(ctxt, Mapping):
+            ctxt = vars(ctxt) if ctxt is not None else {}
         #------------------------------------------------------------#
-        if create_newctxt:
-            for key, value in ctxt.items():
-                newctxt[key] = value
-            for key, value in resource.temporary_parameters.items():
-                newctxt[key] = value
-            return resource.string, newctxt
+        base = dict(ctxt or {})
+        results = []
+        listeners = sorted(self.bus.listeners.get(resource.string, [])[:], key=lambda x: x.order)
         #------------------------------------------------------------#
-        return resource, signal, ctxt
-        #------------------------------------------------------------#
-    #============================================================#
-    def imadiate_emit(self, signal: str, ctxt:object | dict) -> list[Any]:
-        #------------------------------------------------------------#
-        resource, signal, ctxt = self._build_ctxt(signal, ctxt, create_newctxt=False)
-        results:list = []
-        #------------------------------------------------------------#
-        for listener in self.bus.listeners.get(resource.string, [])[:]:
+        for listener in listeners:
             #------------------------------------------------------------#
-            self.bus.listeners[resource.string].sort(
-                key=lambda listener: listener.order,
-                reverse=False
-            )
+            if not listener.enabled:
+                continue
             #------------------------------------------------------------#
-            result = None
+            payload = dict(base)
+            payload.update(listener.brute_ctxt_data or {})
+            payload.update(resource.temporary_parameters)
             #------------------------------------------------------------#
             try:
-                if not listener.enabled: continue
-                #----------------------------------------------------------#
-                send_ctxt:dict = {}
-                for name, value in ctxt._data.items():
-                    send_ctxt[name]=value
-                for name, value in listener.brute_ctxt_data.items():
-                    send_ctxt[name]=value
-                for name, value in resource.temporary_parameters.items():
-                    send_ctxt[name]=value
-                #------------------------------------------------------------#
-                listener.function(dict_to_class(send_ctxt))
-                #------------------------------------------------------------#
-                # listener.function(dict_to_class(ctxt))
-            except Exception as e:
-                printlog.error(
-                    f"Error on callback {listener.origin}, "
-                    f"with data {ctxt._data}"
-                )
-                printlog.error(e)
-            #------------------------------------------------------------#
-            if result is not None:
-                results.append(result)
-        return result
+                results.append(listener.function(dict_to_class(payload)))
+            except Exception as error:
+                printlog.error(f"Signal callback failed ({listener.origin}): {error}")
+            finally:
+                if listener.once:
+                    self.bus._subscription.unsubscribe_listener(listener)
+        #------------------------------------------------------------#
+        return results
     #============================================================#
-    def process(self):
-        while self.bus.queue:
-            #------------------------------------------------------------#
+    def process(self, max_events=None):
+        #------------------------------------------------------------#
+        processed = 0
+        while self.bus.queue and (max_events is None or processed < max_events):
             signal, ctxt = self.bus.queue.popleft()
-            resource, signal, ctxt = self._build_ctxt(signal, ctxt, create_newctxt=False)
-            #------------------------------------------------------------#
-            for listener in self.bus.listeners.get(signal, [])[:]:
-                #------------------------------------------------------------#
-                self.bus.listeners[signal].sort(
-                    key=lambda listener: listener.order,
-                    reverse=False
-                )
-                #------------------------------------------------------------#
-                try:
-                    if not listener.enabled: continue
-                    #----------------------------------------------------------#
-                    send_ctxt:dict = {}
-                    for name, value in ctxt._data.items():
-                        send_ctxt[name]=value
-                    for name, value in listener.brute_ctxt_data.items():
-                        send_ctxt[name]=value
-                    for name, value in resource.temporary_parameters.items():
-                        send_ctxt[name]=value
-                    #------------------------------------------------------------#
-                    listener.function(dict_to_class(send_ctxt))
-                    #------------------------------------------------------------#
-                    # listener.function(dict_to_class(ctxt))
-                #------------------------------------------------------------#
-                except Exception as e:
-                    printlog.error(
-                        f"Error on callback {listener.origin.file} ({listener.origin.line}), "
-                        f"with data {ctxt._data}"
-                    )
-                    printlog.error(e)
+            self._dispatch(signal, ctxt)
+            processed += 1
+        return processed

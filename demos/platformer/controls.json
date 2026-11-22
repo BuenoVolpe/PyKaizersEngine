@@ -1,0 +1,8 @@
+{
+    "platformer": {
+        "left": ["A", "LEFT"],
+        "right": ["D", "RIGHT"],
+        "jump": ["SPACE", "W", "UP", "Z"],
+        "restart": ["R"]
+    }
+}

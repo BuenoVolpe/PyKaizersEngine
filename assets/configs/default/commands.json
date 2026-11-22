@@ -1,0 +1,7 @@
+{
+    "commands": [
+        {"name": "help", "resource": "command@pyk::help", "category": "engine", "description": "List available commands", "aliases": ["?"], "enabled": true},
+        {"name": "clear", "resource": "command@pyk::clear", "category": "engine", "description": "Clear console output", "enabled": true},
+        {"name": "debug", "resource": "command@pyk::debug", "category": "debug", "description": "Toggle runtime debug mode", "enabled": true}
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "type": "tileset",
+    "convert_alpha": true,
+
+    "sheet": {
+        "frame_width": 64,
+        "frame_height": 64,
+        "frames": {
+            "wood": 0,
+            "cobble": 1,
+            "bricks": 2,
+            "foliage": 3,
+            "crest": 4,
+            "stone": 5,
+            "boards": 6,
+            "blocks": 7
+        }
+    }
+}

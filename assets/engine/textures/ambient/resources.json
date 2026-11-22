@@ -1,0 +1,28 @@
+{
+    "type": "sprite",
+    "convert_alpha": true,
+
+    "sheet": {
+        "frame_width": 16,
+        "frame_height": 16,
+        "frames": {
+            "bush_green":   [0, 0, 48, 48],
+            "bush_yellow":  [0, 48, 48, 48],
+            "bush_white":   [0, 96, 48, 48],
+
+            "ball_blue":    [48, 0, 32, 32],
+            "ball_spots":   [80, 0, 32, 32],
+            "mushroom":     [112, 0, 32, 32],
+            "shrub_green":  [144, 0, 32, 32],
+
+            "ball_red":     [48, 32, 32, 32],
+            "rock_spots":   [80, 32, 32, 32],
+            "ball_white_spots": [112, 32, 32, 32],
+            "shrub_berries":    [144, 32, 32, 32],
+
+            "ball_white":   [48, 64, 32, 32],
+            "shrub_white":  [144, 64, 32, 32],
+            "shrub_white_spots": [144, 96, 32, 32]
+        }
+    }
+}

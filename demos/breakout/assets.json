@@ -1,0 +1,21 @@
+{
+    "textures": {
+        "ball": {"texture": "texture@pyk::disc", "color": "yellow", "width": 8, "height": 8},
+        "heart": {"texture": "texture@pyk::items.generic_survival", "frame": "heart", "color": "red"},
+        "wide": {"texture": "texture@pyk::items.generic_survival", "frame": "star", "color": "blue"},
+        "wall": {"texture": "texture@pyk::ambient.ice", "frame": "bricks", "width": 32, "height": 32}
+    },
+
+    "sounds": {
+        "paddle": {"sound": "sound@pyk::ui.click", "volume": 0.6, "channel": "sfx"},
+        "brick": {"sound": "sound@pyk::sfx.hit", "volume": 0.35, "channel": "sfx"},
+        "tough": {"sound": "sound@pyk::sfx.chestclosed", "volume": 0.4, "channel": "sfx"},
+        "lose": {"sound": "sound@pyk::sfx.bone_crack", "volume": 0.6, "channel": "sfx"},
+        "power": {"sound": "sound@pyk::sfx.pling", "volume": 0.6, "channel": "sfx"},
+        "clear": {"sound": "sound@pyk::sfx.level_up", "volume": 0.6, "channel": "sfx"}
+    },
+
+    "music": {
+        "theme": {"music": "music@pyk::music.C418_Cat_and_Dog", "volume": 0.3}
+    }
+}

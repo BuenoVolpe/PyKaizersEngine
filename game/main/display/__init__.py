@@ -19,7 +19,8 @@ class Display:
         RES:list[int, int] = self.get_screen_resolution()
         MIN_RES:list[int, int] = configs.game.base_window_size
         #------------------------------------------------------------#
-        self.screen = pg.display.set_mode(RES)
+        flags = pg.FULLSCREEN if configs.settings.full_screen else 0
+        self.screen = pg.display.set_mode(RES, flags)
         self.main_surface = pg.Surface(MIN_RES, pg.SRCALPHA)
         #------------------------------------------------------------#
         pg.display.set_caption(window_title)
@@ -30,7 +31,7 @@ class Display:
         #------------------------------------------------------------#
         RES:list[int, int] = configs.settings.window_size
         #------------------------------------------------------------#
-        use_full_screen:bool = False
+        use_full_screen:bool = bool(configs.settings.full_screen)
         #------------------------------------------------------------#
         if use_full_screen:
             #------------------------------#
@@ -46,7 +47,7 @@ class Display:
             p:str = configs.engine.resource_strings_seps.parameters
             signalbus.emit(f"{signals.DISPLAY_BUILDED_SCREEN}{p}once=true", ctxt={
             "RES": RES,
-            "MIN_RES": MIN_RES})
+            "MIN_RES": configs.game.base_window_size})
         #------------------------------#
         return RES
     

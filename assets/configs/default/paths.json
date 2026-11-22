@@ -32,8 +32,8 @@
     
     "game_color_map":"assets/game/others/color_map/color_map.png",
     "game_color_map_json":"assets/game/others/color_map/color_map.json",
-    "engine_color_map":"assets/engine/others/color_map/color_map.png",
-    "engine_color_map_json":"assets/engine/others/color_map/color_map.json",
+    "engine_color_map":"assets/color_map.png",
+    "engine_color_map_json":"assets/color_map.json",
     "audio_error":"assets/engine/important/error/error.wav",
     "error_image":"assets/engine/important/error.png"
 }

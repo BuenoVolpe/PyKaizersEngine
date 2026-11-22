@@ -1,0 +1,26 @@
+{
+    "type": "sprite",
+    "convert_alpha": true,
+    "use_colorkey": true,
+    "use_colorkey_on_color_map": true,
+
+    "sheet": {
+        "frame_width": 16,
+        "frame_height": 16,
+        "frames": {
+            "front": 0,
+            "back": 2,
+            "side": 16,
+            "jump": 21
+        },
+        "animations": {
+            "idle_front": {"frames": [0, 1], "fps": 2},
+            "idle_back":  {"frames": [2, 3], "fps": 2},
+            "jump": {"frames": [4], "fps": 4},
+            "walk_front": {"frames": [8, 9, 10, 9], "fps": 8},
+            "walk_back":  {"frames": [12, 13, 14, 13], "fps": 8},
+            "walk_right":  {"frames": [16, 17, 18, 17], "fps": 8},
+            "walk_left":  {"frames": [20, 21, 20, 22], "fps": 8}
+        }
+    }
+}

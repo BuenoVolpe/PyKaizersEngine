@@ -1,0 +1,90 @@
+{
+    "textures": {
+        "hero": {
+            "texture": "texture@pyk::characters.dave_sheet",
+            "color": "blue",
+            "colorkey": true
+        },
+        "enemy": {
+            "texture": "texture@pyk::characters.caveman_small",
+            "color": "red"
+        },
+        "coin": {
+            "texture": "texture@pyk::items.generic_survival",
+            "frame": "star",
+            "color": "yellow"
+        },
+        "heart": {
+            "texture": "texture@pyk::items.generic_survival",
+            "frame": "heart",
+            "color": "red"
+        },
+        "king": {
+            "texture": "texture@pyk::characters.kaizer"
+        },
+        "tile_ground": {
+            "texture": "texture@pyk::ambient.jungle",
+            "frame": "blocks",
+            "width": 16,
+            "height": 16
+        },
+        "tile_top": {
+            "texture": "texture@pyk::ambient.jungle",
+            "frame": "foliage",
+            "width": 16,
+            "height": 16
+        },
+        "tile_platform": {
+            "texture": "texture@pyk::ambient.jungle",
+            "frame": "boards",
+            "width": 16,
+            "height": 16
+        },
+        "bush": {
+            "texture": "texture@pyk::ambient.resources",
+            "frame": "bush_green"
+        },
+        "shrub": {
+            "texture": "texture@pyk::ambient.resources",
+            "frame": "shrub_green"
+        }
+    },
+    "sounds": {
+        "jump": {
+            "sound": "sound@pyk::ui.click",
+            "volume": 0.5,
+            "channel": "sfx"
+        },
+        "coin": {
+            "sound": "sound@pyk::sfx.collect",
+            "volume": 0.6,
+            "channel": "sfx"
+        },
+        "stomp": {
+            "sound": "sound@pyk::sfx.bone_crack",
+            "volume": 0.7,
+            "channel": "sfx"
+        },
+        "hurt": {
+            "sound": "sound@pyk::sfx.hit",
+            "volume": 0.7,
+            "channel": "sfx"
+        },
+        "heart": {
+            "sound": "sound@pyk::sfx.pling",
+            "volume": 0.6,
+            "channel": "sfx"
+        },
+        "win": {
+            "sound": "sound@pyk::sfx.level_up",
+            "volume": 0.7,
+            "channel": "sfx"
+        }
+    },
+    "music": {
+        "theme": {
+            "music": "music@pyk::music.C418_Cat_and_Dog",
+            "volume": 0.05
+        }
+    }
+}

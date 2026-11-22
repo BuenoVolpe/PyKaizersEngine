@@ -1,0 +1,8 @@
+{
+    "breakout": {
+        "left": ["A", "LEFT"],
+        "right": ["D", "RIGHT"],
+        "launch": ["SPACE"],
+        "restart": ["R"]
+    }
+}

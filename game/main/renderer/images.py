@@ -1,36 +1,26 @@
-import pygame as pg
 import time
+import pygame as pg
 #============================================================#
-from engine.utils.sort_list import sort_objects
 from engine.utils.dict_to_class import dict_to_class
+from engine.utils.sort_list import sort_objects
 #============================================================#
-def add_image(images_list:list, image:pg.Surface, name:str=None, priority:int=None, position:list=[0,0]) -> list:
+def add_image(images_list, image:pg.Surface, name=None, priority=None, position=None):
     #------------------------------------------------------------#
-    if priority is None:
-        priority:int = 999 
-    #------------------------------------------------------------#
-    if name is None:
-        name:str = f"{image.__class__.__name__}.{time.time()}"
-    #------------------------------------------------------------#
-    image_ = dict_to_class({"image":image, "name":name, "piority":priority, "position":position})
-    images_list.append(image_)
-    #------------------------------------------------------------#
-    return images_list
+    name = name or f"Surface.{time.perf_counter_ns()}"
+    item = dict_to_class({
+        "image": image,
+        "name": name,
+        "priority": 999 if priority is None else priority,
+        "position": tuple(position or (0, 0))
+    })
+    images_list.append(item)
+    return sort_objects(images_list, key="priority")
 #============================================================#
-def remove_image(images_list:list, name:str) -> list:
-    #------------------------------------------------------------#
-    for image in images_list.images.copy():
-        #------------------------------------------------------------#
-        if image.name == name:
-            images_list.images.remove(image)
-    #------------------------------------------------------------#
-    return images_list
+def remove_image(images_list, name):
+    return [item for item in images_list if item.name != name]
 #============================================================#
-def draw_images(images_list:list, display:pg.Surface):
+def draw_images(images_list, display):
     #------------------------------------------------------------#
-    if images_list is None:
-        return
-    #------------------------------------------------------------#
-    for image_info in images_list:
-        #------------------------------------------------------------#
-        display.blit(image_info.image, image_info.position)
+    for item in sorted(images_list or [], key=lambda x: x.priority):
+        if item.image is not None:
+            display.blit(item.image, item.position)

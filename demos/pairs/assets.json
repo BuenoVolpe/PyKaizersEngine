@@ -1,0 +1,29 @@
+{
+    "textures": {
+        "icons": {
+            "texture": "texture@pyk::items.generic_survival",
+            "scale": 2
+        },
+        "back": {
+            "texture": "texture@pyk::ambient.night",
+            "frame": "crest", "width": 30, "height": 30
+        },
+        "table": {
+            "texture": "texture@pyk::ambient.night",
+            "frame": "boards", "width": 32, "height": 32
+        },
+        "heart": {
+            "texture": "texture@pyk::items.generic_survival",
+            "frame": "heart", "color": "red"
+        }
+    },
+
+    "sounds": {
+        "flip": {"sound": "sound@pyk::ui.click", "volume": 0.5, "channel": "ui"},
+        "match": {"sound": "sound@pyk::sfx.pling", "volume": 0.7, "channel": "sfx"},
+        "miss": {"sound": "sound@pyk::ui.ui", "volume": 0.5, "channel": "ui"},
+        "win": {"sound": "sound@pyk::sfx.level_up", "volume": 0.7, "channel": "sfx"}
+    },
+
+    "music": {}
+}

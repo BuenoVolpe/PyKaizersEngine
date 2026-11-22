@@ -2,18 +2,28 @@
     "version": "0.0.0.0",
     "name": "PyKaizersEngine",
     "acronym": "pyk",
-
     "resource_type_marks": {
         "subclass": true,
-
-        "signal":"signal",
+        "signal": "signal",
         "signallistener": "signallistener",
-        "texture": "texture"
+        "texture": "texture",
+        "object": "object",
+        "gameobject": "gameobject",
+        "command": "command",
+        "config": "config",
+        "sound": "sound",
+        "music": "music",
+        "scene": "scene",
+        "handler": "handler",
+        "system": "system",
+        "input": "input",
+        "variable": "variable",
+        "function": "function",
+        "material": "material",
+        "script": "script"
     },
-
     "resource_strings_seps": {
         "subclass": true,
-        
         "type": "@",
         "namespace": "::",
         "context": "$",
@@ -23,11 +33,9 @@
         "parameters": "?",
         "parameters_split": "&"
     },
-    
     "extensions": {
         "subclass": true,
-
-        "texture":"png",
+        "texture": "png",
         "audio": "wav"
     }
 }

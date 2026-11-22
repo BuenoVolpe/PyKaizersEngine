@@ -1,0 +1,26 @@
+{
+    "type": "sprite",
+    "convert_alpha": true,
+
+    "sheet": {
+        "frame_width": 16,
+        "frame_height": 16,
+        "frames": {
+            "log": 0,
+            "stick": 1,
+            "ingot": 2,
+            "sword": 3,
+            "apple": 4,
+            "star": 5,
+            "log_white": 6,
+            "stick_white": 7,
+            "stones_white": 8,
+            "pickaxe": 9,
+            "bread": 10,
+            "heart": 11,
+            "rock": 14,
+            "axe": 15,
+            "mushroom": 16
+        }
+    }
+}

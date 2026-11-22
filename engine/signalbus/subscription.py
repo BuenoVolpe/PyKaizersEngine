@@ -5,7 +5,7 @@ from engine.utils.log import printlog
 #------------------------------------------------------------#
 from engine.utils.dict_to_class import dict_to_class
 from engine.utils.build_origin import _build_origin
-from game.globalclasses import globalclasses
+
 #============================================================#
 from engine.resource_string.resource_reference import ResourceReference
 from engine.signalbus.listener import SignalListener
@@ -24,7 +24,13 @@ class Subscription:
         if origin is None:
             origin = _build_origin(function)
         #------------------------------------------------------------#
-        resource:ResourceReference = globalclasses.resource_string_manager.parse(signal)
+        manager = self.bus.resource_manager
+        if manager is None:
+            from game.globalclasses import globalclasses
+            manager = globalclasses.resource_string_manager
+        if manager is None:
+            raise RuntimeError("SignalBus requires a ResourceStringManager")
+        resource:ResourceReference = manager.parse(signal)
         #------------------------------------------------------------#
         listener: SignalListener = SignalListener(
             function=function,
@@ -34,13 +40,14 @@ class Subscription:
             enabled=enabled,
             brute_ctxt_data=resource.parameters,
         )
+        listener.resource_string = resource.string
         #------------------------------------------------------------#
         if resource.string not in self.bus.listeners:
             self.bus.listeners[resource.string] = []
         self.bus.listeners[resource.string].append(listener)
         #------------------------------------------------------------#
         signalfunc = self._create_signalfunc_string(
-            globalclasses.resource_string_manager.parse(resource.string),
+            manager.parse(resource.string),
             origin
         )
         #------------------------------------------------------------#
@@ -50,9 +57,15 @@ class Subscription:
     def unsubscribe(self, string: SignalListener | str):
         #------------------------------------------------------------#
         if isinstance(string, str):
-            refence:ResourceReference = globalclasses.resource_string_manager.parse(string)
+            manager = self.bus.resource_manager
+            if manager is None:
+                from game.globalclasses import globalclasses
+                manager = globalclasses.resource_string_manager
+            if manager is None:
+                raise RuntimeError("SignalBus requires a ResourceStringManager")
+            refence:ResourceReference = manager.parse(string)
             if refence.type == configs.engine.resource_type_marks.signal:
-                return self.unsubscribe_signal(string)
+                return self.unsubscribe_signal(refence.string)
             elif refence.type == configs.engine.resource_type_marks.signallistener:
                 return self.unsubscribe_string(string)
             #------------------------------------------------------------#
@@ -146,14 +159,16 @@ class Subscription:
         origin: str
     ):
         #------------------------------------------------------------#
+        if isinstance(origin, str):
+            origin = {"namespace": "game", "qualname": origin, "file": None, "line": None}
         origin = dict_to_class(origin)
         #------------------------------------------------------------#
-        if origin.namespace == 'engine':
+        if getattr(origin, "namespace", None) == 'engine':
             namespace: str = configs.engine.acronym
         #------------------------------------------------------------#
         else:  # game
             #------------------------------------------------------------#
-            if configs.game.engine_main_classes not in origin.qualname.split("."):
+            if configs.game.engine_main_classes not in getattr(origin, "qualname", "").split("."):
                 namespace: str = configs.engine.acronym
             #--------------------------------------------------------#
             else:
@@ -171,7 +186,7 @@ class Subscription:
             f"{seps.context}"
         )
         #------------------------------------------------------------#
-        path: str = f"{origin.qualname}"
+        path: str = f"{getattr(origin, 'qualname', 'unknown')}"
         #------------------------------------------------------------#
         string: str = f"{type}{namespace}{context}{path.lower()}"
         return string

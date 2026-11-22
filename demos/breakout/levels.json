@@ -1,0 +1,43 @@
+{
+    "legend": {
+        "R": {"color": "red", "hp": 1, "score": 10},
+        "S": {"color": "sunset", "hp": 1, "score": 15},
+        "Y": {"color": "yellow", "hp": 1, "score": 20},
+        "G": {"color": "emerald", "hp": 1, "score": 25},
+        "B": {"color": "blue", "hp": 1, "score": 30},
+        "P": {"color": "purple", "hp": 2, "score": 50},
+        "X": {"color": "gray", "hp": 3, "score": 80}
+    },
+    "levels": [
+        {
+            "name": "Warm up",
+            "rows": [
+                "RRRRRRRRRRRR",
+                "SSSSSSSSSSSS",
+                "YYYYYYYYYYYY",
+                "GGGGGGGGGGGG",
+                "BBBBBBBBBBBB"
+            ]
+        },
+        {
+            "name": "Checker",
+            "rows": [
+                "P.P.P.P.P.P.",
+                ".R.R.R.R.R.R",
+                "SYSYSYSYSYSY",
+                ".G.G.G.G.G.G",
+                "XBXBXBXBXBXB"
+            ]
+        },
+        {
+            "name": "Fortress",
+            "rows": [
+                "XXXXXXXXXXXX",
+                "XPPPPPPPPPPX",
+                "XPRRRRRRRRPX",
+                "XPRYYYYYYRPX",
+                "XPRYGGGGYRPX"
+            ]
+        }
+    ]
+}

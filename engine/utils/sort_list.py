@@ -1,6 +1,8 @@
-#==============================================#
-def sort_objects(list:list) -> list:
-    #----------------------------------------------#
-    return list.sort(key=lambda obj: obj["piority"])
-#==============================================#
-
+def sort_objects(objects, key="order", reverse=False):
+    #------------------------------------------------------------#
+    def value(item):
+        if isinstance(item, dict):
+            return item.get(key, 9999)
+        return getattr(item, key, 9999)
+    #------------------------------------------------------------#
+    return sorted(objects, key=value, reverse=reverse)

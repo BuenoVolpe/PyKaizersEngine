@@ -1,0 +1,21 @@
+{
+    "names": {
+        "primary": 1,
+        "green": 2,
+        "gray": 3,
+        "yellow": 4,
+        "skin": 5,
+        "pink": 6,
+        "blue": 7,
+        "red": 8,
+        "purple": 9,
+        "emerald": 10,
+        "rose": 11,
+        "sunset": 12,
+        "teal": 13,
+        "mint": 14,
+        "indigo": 15,
+        "violet": 16
+    },
+    "unmapped": "clamp"
+}

@@ -34,10 +34,13 @@ class Renderer:
         draw_images(self.images, main_surface)
         #----------------------------------------------#
         self.blit(main_surface, display)
+        console = getattr(self, "console", None)
+        if console is not None:
+            console.draw(display)
     #----------------------------------------------#
     def blit(self, main_surface:pg.Surface, display:pg.Surface):
         if configs.game.resize_main_surface:
-            surface = pg.transform.scale(main_surface, [320,180])
+            surface = pg.transform.scale(main_surface, display.get_size())
             display.blit(surface, [0,0])
         else:
             display.blit(main_surface, [0,0])

@@ -1,0 +1,16 @@
+{
+    "movement": {
+        "forward": ["W", "UP"],
+        "backward": ["S", "DOWN"],
+        "left": ["A", "LEFT"],
+        "right": ["D", "RIGHT"]
+    },
+    "actions": {
+        "jump": ["SPACE"],
+        "interact": ["E"],
+        "sprint": ["LSHIFT"],
+        "crouch": ["LCTRL"]
+    },
+    "engine": {"toggle_console": ["F2"]},
+    "mouse": {"primary": ["BUTTON1"], "secondary": ["BUTTON3"]}
+}

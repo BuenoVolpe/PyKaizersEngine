@@ -1,5 +1,5 @@
 import pygame as pg
-from sys import exit
+
 from typing import Any
 #============================================================#
 from engine.signalbus import signalbus
@@ -26,12 +26,11 @@ class PyEvents:
         signalbus.subscribe(signals.EVENT_HANDLER_REMOVE_OBJECT, self.remove_object, order=signals_order.REMOVEOBJ)
     #============================================================#
     def quit(self, event:pg.event):
-        if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_LALT):
-            #------------------------------------------------------------#
-            pg.quit()
-            exit()
+        if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_F4 and event.mod & pg.KMOD_ALT):
+            return True
+        return False
     #============================================================#
-    def handle(self, delta_time:int) -> dict:
+    def handle(self, delta_time:int|float) -> dict:
         #------------------------------------------------------------#
         events:list = pg.event.get()
         results:list = []
@@ -40,7 +39,16 @@ class PyEvents:
             #------------------------------------------------------------#
             result = None
             #------------------------------------------------------------#
-            self.quit(event)
+            game = getattr(self, "game", None)
+            input_manager = getattr(game, "input", None)
+            if input_manager is not None:
+                input_manager.process_event(event)
+            console = getattr(game, "console", None)
+            if console is not None and console.handle_event(event):
+                continue
+            #------------------------------------------------------------#
+            if self.quit(event):
+                return {"events": events, "results": results, "quit": True}
             #------------------------------------------------------------#
             if event.type == pg.KEYDOWN:
                 signalbus.emit(signals.PGEVENT_KEYDOWN, {'pyevent':event, "delta_time":delta_time})
@@ -66,25 +74,27 @@ class PyEvents:
                 signalbus.emit(signals.PGEVENT_MOUSEWHEEL, {'pyevent':event, "delta_time":delta_time})
                 result:Any = handle_MOUSEWHEEL(event)
             #------------------------------------------------------------#
-            for obj in self.objects.objects:
-                if hasattr("pyevents"):
-                    obj.pyevents(event)
-                if hasattr("pyevents_handler"):
-                    obj.pyevents_handler(event)
-                if hasattr("handle_pyevents"):
-                    obj.handle_pyevents(event)
+            for entry in self.objects.objects[:]:
+                obj = entry.object
+                callback = getattr(obj, "pyevents", None)
+                if callable(callback): callback(event)
+                callback = getattr(obj, "pyevents_handler", None)
+                if callable(callback): callback(event)
+                callback = getattr(obj, "handle_pyevents", None)
+                if callable(callback): callback(event)
             #------------------------------------------------------------#
             if result is not None:
                 results.append(result)
         #==============================================#
         return {
-            "events":pg.event.get(),
+            "events": events,
+            "quit": False,
             "results": results
         }
         #----------------------------------------------#
     #============================================================#
     def add_object(self, ctxt:object):
-        return self.objects.add_object(ctxt.obj, ctxt.name, ctxt.order)
+        return self.objects.add_object(ctxt.obj, getattr(ctxt, "name", None), getattr(ctxt, "order", None))
     #==============================================#
     def remove_object(self, ctxt:object):
         return self.objects.remove_object(ctxt.name)

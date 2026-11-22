@@ -24,9 +24,13 @@ class ResourceStringParameters:
         if not parameter_string:
             return parameters
         #------------------------------------------------------------#
-        for parameter in parameter_string.split(
-            self.seps.parameters_split
-        ):
+        from engine.resource_string.parser.tokenizer import ResourceStringTokenizer
+        remaining = parameter_string
+        parts = []
+        while remaining is not None:
+            part, remaining = ResourceStringTokenizer.split_once(remaining, self.seps.parameters_split)
+            parts.append(part)
+        for parameter in parts:
             #------------------------------------------------------------#
             parameter = parameter.strip()
             #------------------------------------------------------------#

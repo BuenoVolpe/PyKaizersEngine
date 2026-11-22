@@ -1,11 +1,20 @@
-from colorama import Fore, Style, init
 from typing import List, Dict
+#==============================================#
+try:
+    from colorama import Fore, Style, init
+except ImportError:
+    class _Plain:
+        def __getattr__(self, name):
+            return ""
+    Fore, Style = _Plain(), _Plain()
+    def init(*args, **kwargs):
+        pass
 #==============================================#
 init(autoreset=True)
 #==============================================#
 styles_dict = {
     "bright":Style.BRIGHT,
-    "underline":Style.UNDERLINE
+    "underline":"\033[4m" # colorama does not provide an UNDERLINE style.
 }
 #----------------------------------------------#
 colors_dict = {

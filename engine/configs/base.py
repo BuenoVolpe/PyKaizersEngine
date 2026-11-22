@@ -1,4 +1,5 @@
 from pathlib import Path
+from copy import deepcopy
 #============================================================#
 from engine.utils.json import json_reader, json_writer
 from engine.utils.dict_to_class import dict_to_class
@@ -10,13 +11,13 @@ class ConfigsBase:
         #------------------------------------------------------------#
         if isinstance(path, dict):
             self._path = None
-            self._data = path.copy()
+            self._data = deepcopy(path)
         #------------------------------------------------------------#
         else:
             self._path = Path(path)
             self._data = json_reader(path, {})
         #------------------------------------------------------------#
-        # Carrega o default antes do config do usuário
+        # Load defaults before applying user configuration
         self._load_default()
         #------------------------------------------------------------#
         self.set_dynamically_settings(self._data)
@@ -32,15 +33,12 @@ class ConfigsBase:
         default_data = json_reader(default_path, {})
         self._default_path = Path(default_path)
         #------------------------------------------------------------#
-        self._data = self._merge(
-            default_data,
-            self._data
-        )
+        self._data = self._merge(default_data, self._data)
     #============================================================#
     @staticmethod
     def _merge(base: dict, override: dict) -> dict:
         #------------------------------------------------------------#
-        result = base.copy()
+        result = deepcopy(base)
         #------------------------------------------------------------#
         for key, value in override.items():
             #------------------------------------------------------------#
@@ -72,7 +70,7 @@ class ConfigsBase:
         #------------------------------------------------------------#
         default_data = json_reader(default_path, {})
         #------------------------------------------------------------#
-        self._data = default_data.copy()
+        self._data = deepcopy(default_data)
         #------------------------------------------------------------#
         self.set_dynamically_settings(self._data)
         self.set_essential_values()
@@ -107,7 +105,8 @@ class ConfigsBase:
             if isinstance(value, dict):
                 #------------------------------------------------------------#
                 if value.get("subclass", False):
-                    self.create_subclass(value, key)
+                    nested = {k: v for k, v in value.items() if k != "subclass"}
+                    self.create_subclass(nested, key)
                     continue
             #------------------------------------------------------------#
             setattr(self, key, value)
@@ -130,17 +129,26 @@ class ConfigsBase:
             )
         #------------------------------------------------------------#
         setattr(self, key, value)
-        #------------------------------------------------------------#
         self._data[key] = value
-        #------------------------------------------------------------#
-        self.save()
+        if self._path is not None:
+            self.save()
     #============================================================#
+    def to_dict(self):
+        result = {}
+        for key, value in vars(self).items():
+            if key.startswith("_") or callable(value):
+                continue
+            if isinstance(value, ConfigsBase):
+                result[key] = value.to_dict()
+            else:
+                result[key] = value
+        return result
+
     def save(self):
         #------------------------------------------------------------#
-        json_writer(
-            self._path,
-            self._data
-        )
+        if self._path is None:
+            return False
+        json_writer(self._path, self.to_dict())
         #------------------------------------------------------------#
         log_success(
             f"{self.__class__.__name__} saved: {self._path}"
@@ -148,10 +156,10 @@ class ConfigsBase:
     #============================================================#
     def reload(self):
         #------------------------------------------------------------#
-        self._data = json_reader(
-            self._path,
-            {}
-        )
+        for key in list(vars(self)):
+            if not key.startswith("_"):
+                delattr(self, key)
+        self._data = json_reader(self._path, {})
         #------------------------------------------------------------#
         self._load_default()
         #------------------------------------------------------------#

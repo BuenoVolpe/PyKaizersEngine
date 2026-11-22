@@ -1,0 +1,34 @@
+{
+    "type": "sprite",
+    "convert_alpha": true,
+    "use_colorkey": true,
+    "use_colorkey_on_color_map": true,
+
+    "sheet": {
+        "frame_width": 16,
+        "frame_height": 16,
+        "frames": {
+            "front_idle": [0,0,16,16],
+            "front_idle2": [16,0,16,16],
+            "back_idle": [32,0,16,16],
+            "back_idle2": [48,0,16,16],
+            "jump": [0,16,16,16],
+
+            "front_walk": [0,32,16,16],
+            "front_walk2": [16,32,16,16],
+            "front_walk3": [32,32,16,16],
+
+            "back_walk": [0,48,16,16],
+            "back_walk2": [16,48,16,16],
+            "back_walk3": [32,48,16,16],
+
+            "right_walk": [0,64,16,16],
+            "right_walk2": [16,64,16,16],
+            "right_walk3": [32,64,16,16],
+
+            "left_walk": [0,80,16,16],
+            "left_walk2": [16,80,16,16],
+            "left_walk3": [32,80,16,16]
+        }
+    }
+}
