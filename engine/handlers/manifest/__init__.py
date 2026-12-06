@@ -35,7 +35,7 @@ class Manifest:
         self._sheets:dict = {}
         self._failed:set = set()
     #============================================================#
-    # texturas
+    # textures
     #============================================================#
     def texture(self, name:str, **overrides) -> pg.Surface:
         #------------------------------------------------------------#
@@ -82,13 +82,13 @@ class Manifest:
         self._sheets[name] = sheet
         return sheet
     #----------------------------------------------------------------#
-    def animator(self, name:str, animation:str=None) -> Animator | None:
+    def animator(self, name:str, animation:str|None=None) -> Animator | None:
         #------------------------------------------------------------#
         sheet = self.sheet(name)
         if sheet is None:
             printlog.error(f"texture {name!r} is not a sprite sheet")
             return None
-        return Animator(sheet, animation)
+        return Animator(sheet, animation) #type:ignore
     #----------------------------------------------------------------#
     def _frame_rect(self, name:str, frame) -> pg.Rect | None:
         #------------------------------------------------------------#
@@ -104,25 +104,25 @@ class Manifest:
     #============================================================#
     # audio
     #============================================================#
-    def play(self, name:str, volume:float=None):
+    def play(self, name:str, volume:float|None=None):
         #------------------------------------------------------------#
         entry = self.sounds.get(name)
         if entry is None:
             return self._fail(f"sound {name!r}", "not in the manifest")
         #------------------------------------------------------------#
-        volume = self._volume(entry, entry.get("channel", "sfx"), volume)
+        volume = self._volume(entry, entry.get("channel", "sfx"), volume)#type:ignore
         try:
             return self.sound_handler.play(entry["sound"], volume=volume)
         except (FileNotFoundError, RuntimeError, ValueError, pg.error) as error:
             return self._fail(f"sound {name!r}", error)
     #----------------------------------------------------------------#
-    def play_music(self, name:str, volume:float=None):
+    def play_music(self, name:str, volume:float|None=None):
         #------------------------------------------------------------#
         entry = self.music.get(name)
         if entry is None:
             return self._fail(f"music {name!r}", "not in the manifest")
         #------------------------------------------------------------#
-        volume = self._volume(entry, "music", volume)
+        volume = self._volume(entry, "music", volume)#type:ignore
         try:
             self.sound_handler.play_music(entry["music"], loops=entry.get("loops", -1), volume=volume)
             return True
@@ -132,9 +132,9 @@ class Manifest:
     def stop_music(self, fade_ms:int=0):
         self.sound_handler.stop_music(fade_ms)
     #----------------------------------------------------------------#
-    def _volume(self, entry:dict, channel:str, volume:float=None) -> float:
+    def _volume(self, entry:dict, channel:str, volume:float|None=None) -> float:
         #------------------------------------------------------------#
-        volumes = configs.settings.volume
+        volumes = configs.settings.volume#type:ignore
         base = entry.get("volume", 1) if volume is None else volume
         return base * getattr(volumes, "master", 1) * getattr(volumes, channel, 1)
     #----------------------------------------------------------------#

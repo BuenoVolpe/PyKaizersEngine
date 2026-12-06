@@ -50,7 +50,7 @@ class Game:
         #-------------------------------------#
         self.display:Display= Display()
         self.pyevents:PyEvents= PyEvents()
-        self.pyevents.game = self
+        self.pyevents.game = self # type: ignore
         self.resource_string_manager.register("object@pyk::display", self.display)
         self.resource_string_manager.register("object@pyk::pyevents", self.pyevents)
         # self.loader:Loader= Loader()
@@ -84,15 +84,14 @@ class Game:
             self.resource_string_manager.load_definitions("assets/configs/default/resources.json")
         except FileNotFoundError:
             pass
-        self.renderer.console = self.console
+        self.renderer.console = self.console # type: ignore
         #-------------------------------------#
         self.screen = self.display.screen
         self.main_surface = self.display.main_surface
         #-------------------------------------#
         self.clock = pg.time.Clock()
         #-------------------------------------#
-        #-------------------------------------#
-        self.intro_handler: IntroHandler = None
+        self.intro_handler:IntroHandler|None = None
         if configs.game.use_intro: # type: ignore
             self.intro_handler = IntroHandler(
                     surface=self.screen,
@@ -144,15 +143,23 @@ class Game:
     def run(self):
         #-------------------------------------#
         try:
+            #-------------------------------------#
             if self.intro_handler is not None:
                 if not self.intro_handler.play():
                     return
+            #-------------------------------------#
             running = True
+            #-------------------------------------#
             while running:
+                #-------------------------------------#
                 delta_time:float = self.get_delta_time()
+                #-------------------------------------#
                 self.pass_time(delta_time)
+                #-------------------------------------#
                 running = self.step(delta_time)
+                #-------------------------------------#
                 self.display_update()
+                #-------------------------------------#
         finally:
             self.shutdown()
 #=====================================#
