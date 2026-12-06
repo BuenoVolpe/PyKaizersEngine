@@ -20,6 +20,8 @@
         "variable": "variable",
         "function": "function",
         "material": "material",
+        "mesh": "mesh",
+        "shader": "shader",
         "script": "script"
     },
     "resource_strings_seps": {

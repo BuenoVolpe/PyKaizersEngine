@@ -21,16 +21,20 @@ from engine.utils.log import printlog
 #============================================================#
 class Manifest:
     #============================================================#
-    def __init__(self, path:str, texture_handler, sound_handler):
+    def __init__(self, path:str, texture_handler, sound_handler, mesh_handler=None):
         #------------------------------------------------------------#
         self.path:str = str(path)
         self.texture_handler = texture_handler
         self.sound_handler = sound_handler
+        self.mesh_handler = mesh_handler      # only present in 3D mode
         #------------------------------------------------------------#
         self.data:dict = json_reader(self.path, {})
         self.textures:dict = self.data.get("textures", {})
         self.sounds:dict = self.data.get("sounds", {})
         self.music:dict = self.data.get("music", {})
+        self.meshes:dict = self.data.get("meshes", {})        # 3D: {"crate": {"mesh": "mesh@pyk::cube?size=1"}}
+        self.materials:dict = self.data.get("materials", {})  # 3D: see material()
+        self._materials:dict = {}
         #------------------------------------------------------------#
         self._sheets:dict = {}
         self._failed:set = set()
@@ -137,6 +141,52 @@ class Manifest:
         volumes = configs.settings.volume#type:ignore
         base = entry.get("volume", 1) if volume is None else volume
         return base * getattr(volumes, "master", 1) * getattr(volumes, channel, 1)
+    #============================================================#
+    # 3D: meshes and materials
+    #============================================================#
+    def mesh(self, name:str, **overrides):
+        #------------------------------------------------------------#
+        # {"meshes": {"crate": {"mesh": "mesh@pyk::cube?size=1.5", "scale": 1.0}}}
+        entry = self.meshes.get(name)
+        if entry is None or self.mesh_handler is None:
+            printlog.error(f"manifest {self.path} has no mesh {name!r} (or the game is not in 3D mode)")
+            return None if self.mesh_handler is None else self.mesh_handler.error_mesh
+        extra = {k: v for k, v in entry.items() if k != "mesh"}
+        extra.update(overrides)
+        return self.mesh_handler.get(entry["mesh"], extra or None)
+    #----------------------------------------------------------------#
+    def material(self, name:str):
+        #------------------------------------------------------------#
+        # {"materials": {
+        #     "wall":  {"procedural": {"kind": "bricks", "size": 64}, "uv_scale": [2, 2]},
+        #     "floor": {"texture": "texture@pyk::generic_grid", "texture_params": {"color": "gray"}},
+        #     "lamp":  {"color": [255, 220, 120], "unlit": true}}}
+        if name in self._materials:
+            return self._materials[name]
+        entry = self.materials.get(name)
+        if entry is None:
+            printlog.error(f"manifest {self.path} has no material {name!r}")
+            from engine.render3d.material import DEFAULT_MATERIAL
+            return DEFAULT_MATERIAL
+        #------------------------------------------------------------#
+        from engine.render3d.material import Material
+        from engine.render3d import textures
+        data = dict(entry)
+        procedural = data.pop("procedural", None)
+        if procedural:
+            options = dict(procedural)
+            kind = options.pop("kind", "checker")
+            generator = getattr(textures, kind, None)
+            if kind not in ("solid", "checker", "bricks", "noise", "gradient") or generator is None:
+                printlog.error(f"material {name!r}: unknown procedural texture {kind!r}")
+            else:
+                data["texture"] = generator(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in options.items()})
+        image = data.pop("image", None)                       # path of a PNG/JPG file
+        if image:
+            data["texture"] = textures.ImageData.from_file(image)
+        material = Material.from_dict(data, name)
+        self._materials[name] = material
+        return material
     #----------------------------------------------------------------#
     def _fail(self, what:str, reason):
         #------------------------------------------------------------#

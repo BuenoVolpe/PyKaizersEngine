@@ -1,0 +1,31 @@
+{
+    "title": "PyKaizers - Cube 3D",
+    "scene": "demos.cube3d.game:Cube3D",
+
+    "engine": {
+        "render_mode": "3d",
+        "resolution": [320, 180],
+        "window_size": [960, 540],
+        "use_intro": false,
+        "fps": 60,
+
+        "render3d": {
+            "resolution": [480, 270],
+            "fov": 65,
+            "post": {"dither": 0.0},
+            "fog": {"color": [0.10, 0.12, 0.20], "near": 14, "far": 40}
+        }
+    },
+
+    "rules": {
+        "orbit_distance": 8.5,
+        "auto_rotate": 0.12,
+        "light_radius": 3.2
+    },
+
+    "texts": {
+        "title": "CUBE 3D",
+        "help": "Right mouse: orbit | Wheel: zoom | F2: console",
+        "keys": "1 PS1 look  2 palette  3 wireframe  4 fog  G grid"
+    }
+}

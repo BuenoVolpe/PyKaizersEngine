@@ -12,7 +12,15 @@ HERE = Path(__file__).resolve().parent
 # Each demo script is configured in game.json > smoke_test: [frame, "keydown"|"keyup"|"click"|"mousedown"|"mouseup"|"move", argument].
 #============================================================#
 def demos() -> list:
-    return sorted(p.name for p in HERE.iterdir() if (p / "game.json").is_file())
+    # 3D demos (engine.render_mode == "3d") need a real OpenGL window; the dummy video driver cannot run them.
+    # Their logic is covered by `python -m tests.test_demos_headless`.
+    import json
+    def is_3d(folder:Path) -> bool:
+        try:
+            return json.loads((folder / "game.json").read_text(encoding="utf-8")).get("engine", {}).get("render_mode", "2d") == "3d"
+        except (OSError, ValueError):
+            return False
+    return sorted(p.name for p in HERE.iterdir() if (p / "game.json").is_file() and not is_3d(p))
 #============================================================#
 def to_window(game, point) -> tuple:
     # The JSON script uses game-space coordinates (320x180), while events use window coordinates.

@@ -1,0 +1,23 @@
+{
+    "meshes": {
+        "target": {"mesh": "mesh@pyk::cube?size=0.9"},
+        "lamp": {"mesh": "mesh@pyk::sphere?radius=0.22&segments=10&rings=8"}
+    },
+    "materials": {
+        "floor": {"procedural": {"kind": "checker", "size": 64, "cells": 2, "a": [128, 132, 142], "b": [98, 102, 114]}},
+        "wall": {"procedural": {"kind": "bricks", "size": 64, "rows": 4, "brick": [112, 82, 72], "mortar": [60, 54, 52]}},
+        "stairs": {"procedural": {"kind": "noise", "size": 64, "base": [150, 150, 160], "amount": 22}},
+        "platform": {"procedural": {"kind": "checker", "size": 64, "cells": 2, "a": [84, 96, 120], "b": [70, 80, 104]}},
+        "crate": {"procedural": {"kind": "bricks", "size": 64, "rows": 4, "brick": [170, 120, 62], "mortar": [96, 64, 32]}},
+        "parapet": {"procedural": {"kind": "noise", "size": 32, "base": [190, 190, 200], "amount": 16}},
+        "pillar": {"procedural": {"kind": "noise", "size": 32, "base": [122, 124, 134], "amount": 18}},
+        "target": {"procedural": {"kind": "checker", "size": 16, "cells": 2, "a": [255, 110, 50], "b": [255, 215, 90]}, "unlit": true},
+        "lamp": {"color": [255, 225, 160], "unlit": true},
+        "gun": {"procedural": {"kind": "noise", "size": 16, "base": [58, 62, 70], "amount": 10}}
+    },
+    "sounds": {
+        "shot": {"sound": "sound@pyk::sfx.gunshot_generic1", "volume": 0.35, "channel": "sfx"},
+        "hit": {"sound": "sound@pyk::sfx.hit", "volume": 0.8, "channel": "sfx"},
+        "win": {"sound": "sound@pyk::sfx.level_up", "volume": 0.8, "channel": "sfx"}
+    }
+}

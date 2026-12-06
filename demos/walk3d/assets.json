@@ -1,0 +1,17 @@
+{
+    "meshes": {
+        "coin": {"mesh": "mesh@pyk::cube?size=0.38"},
+        "torch": {"mesh": "mesh@pyk::sphere?radius=0.16&segments=8&rings=6"}
+    },
+    "materials": {
+        "wall": {"procedural": {"kind": "bricks", "size": 64, "rows": 4, "brick": [128, 96, 80], "mortar": [58, 52, 52]}, "uv_scale": [2, 3]},
+        "floor": {"procedural": {"kind": "checker", "size": 32, "cells": 2, "a": [90, 86, 92], "b": [64, 62, 70]}},
+        "ceiling": {"procedural": {"kind": "noise", "size": 32, "base": [54, 50, 58], "amount": 14}},
+        "coin": {"procedural": {"kind": "checker", "size": 8, "cells": 2, "a": [255, 220, 90], "b": [255, 170, 40]}, "unlit": true},
+        "torch": {"color": [255, 200, 110], "unlit": true}
+    },
+    "sounds": {
+        "coin": {"sound": "sound@pyk::sfx.collect", "volume": 0.7, "channel": "sfx"},
+        "win": {"sound": "sound@pyk::sfx.level_up", "volume": 0.7, "channel": "sfx"}
+    }
+}

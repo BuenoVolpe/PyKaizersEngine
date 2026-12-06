@@ -1,0 +1,19 @@
+{
+    "meshes": {
+        "crate": {"mesh": "mesh@pyk::cube?size=1.6"},
+        "ball": {"mesh": "mesh@pyk::sphere?radius=0.8&segments=20&rings=14"},
+        "pillar": {"mesh": "mesh@pyk::cylinder?radius=0.55&height=2.4&segments=16"},
+        "floor": {"mesh": "mesh@pyk::plane?size=40&uv_scale=20"},
+        "lamp": {"mesh": "mesh@pyk::sphere?radius=0.14&segments=8&rings=6"},
+        "house": {"mesh": "mesh@pyk::house"},
+        "hero": {"mesh": "mesh@pyk::characters.hero?height=1.8&ground=true"}
+    },
+    "materials": {
+        "crate": {"procedural": {"kind": "bricks", "size": 64, "rows": 4}},
+        "ball": {"procedural": {"kind": "checker", "size": 64, "cells": 8, "a": [235, 200, 90], "b": [180, 70, 60]}},
+        "pillar": {"procedural": {"kind": "noise", "size": 64, "base": [120, 130, 150], "amount": 26}},
+        "floor": {"procedural": {"kind": "checker", "size": 64, "cells": 2, "a": [150, 150, 160], "b": [95, 95, 108]}},
+        "lamp": {"color": [255, 225, 150], "unlit": true},
+        "house": {"procedural": {"kind": "bricks", "size": 64, "rows": 6, "brick": [170, 120, 90]}}
+    }
+}

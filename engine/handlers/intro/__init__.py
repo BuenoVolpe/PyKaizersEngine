@@ -15,9 +15,11 @@ class IntroHandler:
         sound_path: str | None = None,
         fps: int = 60,
         fade_duration: int = 500,
-        background: tuple = (0, 0, 0)
+        background: tuple = (0, 0, 0),
+        present=None  # callable that shows `surface` (3D mode); default: pygame.display.flip()
     ):
         self.surface = surface
+        self.present = present
         self.fps = fps
         self.fade_duration = fade_duration
         self.background = background
@@ -150,6 +152,8 @@ class IntroHandler:
 
                 self.surface.blit(overlay, (0, 0))
 
+        if self.present is not None:
+            self.present()
         pg.display.flip()
 
     #=====================================#

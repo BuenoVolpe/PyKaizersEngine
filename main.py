@@ -54,7 +54,13 @@ class Game:
         self.resource_string_manager.register("object@pyk::display", self.display)
         self.resource_string_manager.register("object@pyk::pyevents", self.pyevents)
         # self.loader:Loader= Loader()
-        self.renderer:Renderer= Renderer()
+        # [3D] render_mode "3d" swaps the 2D surface renderer for the OpenGL one (engine/render3d).
+        self.render_mode:str = self.display.render_mode
+        if self.render_mode == "3d":
+            from engine.render3d.renderer3d import Renderer3D
+            self.renderer:Renderer= Renderer3D(self.display, self.resource_string_manager)
+        else:
+            self.renderer:Renderer= Renderer()
         self.updater:Updater= Updater()
         self.resource_string_manager.register("object@pyk::updater", self.updater)
         #-------------------------------------#
@@ -86,6 +92,15 @@ class Game:
             pass
         self.renderer.console = self.console # type: ignore
         #-------------------------------------#
+        # [3D] mesh/shader handlers live in the renderer (they need the OpenGL context).
+        self.mesh_handler = None
+        self.shader_handler = None
+        if self.render_mode == "3d":
+            self.renderer.attach(self) # type: ignore
+            self.mesh_handler = self.renderer.mesh_handler # type: ignore
+            self.shader_handler = self.renderer.shader_handler # type: ignore
+            self.resource_string_manager.register("object@pyk::renderer3d", self.renderer, replace=True)
+        #-------------------------------------#
         self.screen = self.display.screen
         self.main_surface = self.display.main_surface
         #-------------------------------------#
@@ -96,7 +111,8 @@ class Game:
             self.intro_handler = IntroHandler(
                     surface=self.screen,
                     gif_path=configs.game.intro.gif_path, # type: ignore
-                    sound_path=configs.game.intro.audio_path # type: ignore
+                    sound_path=configs.game.intro.audio_path, # type: ignore
+                    present=(lambda: self.renderer.present_surface(self.screen)) if self.render_mode == "3d" else None # type: ignore
                 )
             self.resource_string_manager.register("object@pyk::intro_handler", self.intro_handler)
         #-------------------------------------#
@@ -114,7 +130,10 @@ class Game:
     #=====================================#
     def display_update(self):
         #-------------------------------------#
-        pg.display.update()
+        if self.display.is_gl: # [3D] an OPENGL window is presented with flip()
+            pg.display.flip()
+        else:
+            pg.display.update()
         #-------------------------------------#
         if configs.settings.show_fps_in_title:
             pg.display.set_caption(f"{configs.game.window_title} | {self.clock.get_fps():.0f}")

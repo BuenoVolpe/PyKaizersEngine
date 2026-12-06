@@ -1,0 +1,40 @@
+{
+    "title": "PyKaizers - FPS 3D",
+    "scene": "demos.fps3d.game:FPS3D",
+
+    "engine": {
+        "render_mode": "3d",
+        "resolution": [320, 180],
+        "window_size": [960, 540],
+        "use_intro": false,
+        "fps": 60,
+
+        "render3d": {
+            "resolution": [400, 225],
+            "fov": 75,
+            "clear_color": [0.05, 0.07, 0.12],
+            "ps1": {"vertex_snap": false, "affine_textures": false},
+            "post": {"dither": 0.0},
+            "fog": {"enabled": true, "color": [0.05, 0.07, 0.12], "near": 28, "far": 75}
+        }
+    },
+
+    "rules": {
+        "walk_speed": 5.0,
+        "sprint_speed": 8.5,
+        "jump_speed": 7.8,
+        "gravity": 22,
+        "step_height": 0.45,
+        "fire_delay": 0.16,
+        "range": 120.0
+    },
+
+    "texts": {
+        "title": "FPS 3D",
+        "help": "WASD move | Shift run | Space jump | Mouse look | Left click fire | F2 console",
+        "keys": "1 PS1  2 palette  3 wireframe  4 fog  5 colliders  R restart",
+        "targets": "Targets",
+        "altitude": "Altitude",
+        "win": "ALL TARGETS DOWN!"
+    }
+}

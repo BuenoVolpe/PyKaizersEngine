@@ -1,3 +1,6 @@
 pygame>=2.5
 Pillow>=9.0
 colorama>=0.4.6
+# 3D (only imported when render_mode == "3d")
+numpy>=1.24
+moderngl>=5.8

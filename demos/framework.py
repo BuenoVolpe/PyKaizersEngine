@@ -35,6 +35,16 @@ def apply_config(config:dict):
     configs.settings.window_size = engine.get("window_size", [width * 3, height * 3])
     configs.settings.do_limit_fps = True
     configs.settings.max_fps = engine.get("fps", 60)
+    #------------------------------------------------------------#
+    # [3D] "engine": {"render_mode": "3d", "render3d": {"fov": 75, "post": {"dither": 0.08}}}
+    configs.game.render_mode = str(engine.get("render_mode", "2d")).lower()
+    for key, value in engine.get("render3d", {}).items():
+        target = getattr(configs.render3d, key, None)
+        if isinstance(value, dict) and target is not None and hasattr(target, "__dict__"):
+            for name, item in value.items():
+                setattr(target, name, item)
+        else:
+            setattr(configs.render3d, key, value)
 #============================================================#
 def boot(folder:Path):
     #------------------------------------------------------------#
@@ -69,7 +79,7 @@ class Demo:
         self.screen_scale:float = self.size[0] / game.screen.get_width()
         self.mouse = pg.Vector2(self.size[0] / 2, self.size[1] / 2)
         #------------------------------------------------------------#
-        self.assets = Manifest(self.folder / "assets.json", game.texture_handler, game.sound_handler)
+        self.assets = Manifest(self.folder / "assets.json", game.texture_handler, game.sound_handler, getattr(game, "mesh_handler", None))
         self.color_map = game.texture_handler.color_map
         controls = self.folder / "controls.json"
         if controls.is_file():

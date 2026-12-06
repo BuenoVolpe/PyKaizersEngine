@@ -17,6 +17,8 @@
         "fonts":"assets/engine/fonts/",
         "entities":"assets/engine/entities/",
         "worlds":"assets/engine/worlds/",
+        "mesh":"assets/engine/models/",
+        "shader":"assets/engine/shaders/",
         "configs":"assets/configs/engine.json"
     },
     "game": {
@@ -27,6 +29,8 @@
         "fonts":"assets/game/fonts/",
         "entities":"assets/game/entities/",
         "worlds":"assets/game/worlds/",
+        "mesh":"assets/game/models/",
+        "shader":"assets/game/shaders/",
         "configs":"assets/configs/game.json"
     },
     

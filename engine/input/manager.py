@@ -27,6 +27,13 @@ class InputManager:
         self._mouse_pressed:set = set()
         self._mouse_released:set = set()
         #------------------------------------------------------------#
+        # mouse look (3D): movement and wheel accumulated during the frame, plus pointer capture.
+        self._mouse_rel:list = [0, 0]
+        self._wheel:float = 0
+        self._ignore_motion:int = 0
+        self.mouse_pos:tuple = (0, 0)
+        self.mouse_captured:bool = False
+        #------------------------------------------------------------#
         self.load()
     #============================================================#
     def load(self):
@@ -107,8 +114,42 @@ class InputManager:
         elif event.type == pg.MOUSEBUTTONUP:
             self._mouse_down.discard(event.button)
             self._mouse_released.add(event.button)
+        #------------------------------------------------------------#
+        elif event.type == pg.MOUSEMOTION:
+            self.mouse_pos = tuple(event.pos)
+            if self._ignore_motion > 0:
+                self._ignore_motion -= 1
+            else:
+                self._mouse_rel[0] += event.rel[0]
+                self._mouse_rel[1] += event.rel[1]
+        #------------------------------------------------------------#
+        elif event.type == pg.MOUSEWHEEL:
+            self._wheel += event.y
+    #----------------------------------------------------------------#
+    @property
+    def mouse_delta(self) -> tuple:
+        # pointer movement (pixels) since the last frame; only meaningful with the mouse captured.
+        return (self._mouse_rel[0], self._mouse_rel[1])
+    #----------------------------------------------------------------#
+    @property
+    def mouse_wheel(self) -> float:
+        return self._wheel
+    #----------------------------------------------------------------#
+    def set_mouse_capture(self, captured:bool):
+        # Hides the cursor and keeps it inside the window (relative mode) for mouse look.
+        #------------------------------------------------------------#
+        captured = bool(captured)
+        if captured == self.mouse_captured:
+            return
+        pg.event.set_grab(captured)
+        pg.mouse.set_visible(not captured)
+        self.mouse_captured = captured
+        self._mouse_rel = [0, 0]
+        self._ignore_motion = 2        # SDL can report a large jump right after grabbing
     #----------------------------------------------------------------#
     def end_frame(self):
+        self._mouse_rel[0] = self._mouse_rel[1] = 0
+        self._wheel = 0
         self._keys_pressed.clear()
         self._keys_released.clear()
         self._mouse_pressed.clear()

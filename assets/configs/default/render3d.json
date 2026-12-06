@@ -1,0 +1,36 @@
+{
+    "fov": 70.0,
+    "near": 0.1,
+    "far": 300.0,
+    "resolution": null,
+    "render_scale": 1.0,
+    "clear_color": [
+        0.04,
+        0.05,
+        0.08
+    ],
+    "cull_face": true,
+    "frustum_culling": true,
+    "post": {
+        "subclass": true,
+        "palette": null,
+        "color_levels": 0,
+        "dither": 0.0
+    },
+    "ps1": {
+        "subclass": true,
+        "vertex_snap": false,
+        "affine_textures": false
+    },
+    "fog": {
+        "subclass": true,
+        "enabled": false,
+        "color": [
+            0.04,
+            0.05,
+            0.08
+        ],
+        "near": 12.0,
+        "far": 60.0
+    }
+}

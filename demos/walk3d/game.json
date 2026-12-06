@@ -1,0 +1,42 @@
+{
+    "title": "PyKaizers - Walk 3D",
+    "scene": "demos.walk3d.game:Walk3D",
+
+    "engine": {
+        "render_mode": "3d",
+        "resolution": [320, 180],
+        "window_size": [960, 540],
+        "use_intro": false,
+        "fps": 60,
+
+        "render3d": {
+            "resolution": [320, 180],
+            "fov": 72,
+            "clear_color": [0.03, 0.03, 0.05],
+            "ps1": {"vertex_snap": true, "affine_textures": true},
+            "post": {"dither": 0.0},
+            "fog": {"enabled": true, "color": [0.03, 0.03, 0.05], "near": 6, "far": 26}
+        }
+    },
+
+    "rules": {
+        "walk_speed": 4.2,
+        "sprint_speed": 7.0,
+        "jump_speed": 7.5,
+        "gravity": 22,
+        "height": 1.8,
+        "radius": 0.3,
+        "eye_height": 1.62,
+        "coin_radius": 0.9,
+        "torch_range": 8.0,
+        "ambient_volume": 0.6
+    },
+
+    "texts": {
+        "title": "THE CRYPT",
+        "help": "WASD move | Mouse look | Shift run | Space jump | F2 console",
+        "keys": "1 PS1  2 palette  3 wireframe  4 fog  5 collision boxes",
+        "coins": "Coins",
+        "win": "All coins found!  R: restart"
+    }
+}
